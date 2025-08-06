@@ -1,0 +1,47 @@
+#include <stdio.h>
+#include <string.h>
+
+void main() {
+    char input[50], stuffed[100], insertChar;
+    int pos, i = 0, j = 0, len;
+
+    printf("Enter input string (without spaces): ");
+    scanf("%s", input);
+    len = strlen(input);
+
+    do {
+        printf("Enter position to insert character (1 to %d): ", len + 1);
+        scanf("%d", &pos);
+        if (pos < 1 || pos > len + 1)
+            printf("Invalid position. Try again.\n");
+    } while (pos < 1 || pos > len + 1);
+
+    printf("Enter the character to insert at position %d: ", pos);
+    while ((getchar()) != '\n');
+    insertChar = getchar();
+
+    strcpy(stuffed, "DLESTX");
+    j = strlen(stuffed);
+
+    for (i = 0; i < len; i++) {
+        if (i == pos - 1) {
+            strcat(stuffed + j, "DLE");
+            j += 3;
+            stuffed[j++] = insertChar;
+            strcat(stuffed + j, "DLE");
+            j += 3;
+        }
+        stuffed[j++] = input[i];
+    }
+
+    if (pos == len + 1) {
+        strcat(stuffed + j, "DLE");
+        j += 3;
+        stuffed[j++] = insertChar;
+        strcat(stuffed + j, "DLE");
+        j += 3;
+    }
+
+    strcat(stuffed + j, "DLEETX");
+    printf("\nFrame after stuffing:\n%s\n", stuffed);
+}
