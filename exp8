@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int frame[50], n, i = 0;
+    char ch;
+
+    printf("Enter the number of frames to send: ");
+    scanf("%d", &n);
+
+    printf("Enter the frames:\n");
+    for(i = 0; i < n; i++) {
+        scanf("%d", &frame[i]);
+    }
+
+    i = 0;
+    while(i < n) {
+        printf("\nSending frame %d", frame[i]);
+        printf("\nWaiting for acknowledgment...");
+        printf("\nWas the frame received correctly? (y/n): ");
+        scanf(" %c", &ch);
+
+        if(ch == 'y' || ch == 'Y') {
+            printf("Acknowledgment received for frame %d\n", frame[i]);
+            i++;
+        } else {
+            printf("Frame %d lost. Retransmitting...\n", frame[i]);
+        }
+    }
+
+    printf("\nAll frames sent successfully.\n");
+    return 0;
+}
